@@ -19,6 +19,8 @@ entities:
             conditions:
               - dps_val: Fan
                 value: fan_only
+              - dps_val: Heat
+                value: heat
       - id: 2
         type: integer
         optional: true
@@ -98,13 +100,9 @@ entities:
       - id: 7
         type: boolean
         name: lock
-        mapping:
-          - dps_val: true
-            value: false
-          - dps_val: false
-            value: true
   - entity: light
     translation_key: indicator
+    category: config
     dps:
       - id: 10
         type: boolean
@@ -163,6 +161,11 @@ entities:
       - id: 103
         type: boolean
         name: switch
+        mapping:
+          - dps_val: true
+            value: false
+          - dps_val: false
+            value: true
   - entity: number
     translation_key: temperature_calibration
     class: temperature_delta
@@ -187,6 +190,9 @@ entities:
         type: integer
         optional: true
         name: calib_f
+        range:
+          min: -9
+          max: 9
         hidden: true
       - id: 13
         type: string
@@ -237,3 +243,4 @@ entities:
         type: integer
         optional: true
         name: temp_external_f
+        hidden: true
